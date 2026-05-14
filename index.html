@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單字翻牌學習</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">高中英文單字</p>
+        <h1>翻牌學習與單字管理</h1>
+        <p class="hero-copy">點擊卡片翻到背面，查看中文翻譯、詞性、例句與字根分析。管理者可在管理頁面新增高中單字。</p>
+      </div>
+      <nav class="page-tabs" role="navigation" aria-label="頁面選單">
+        <button id="showStudy" class="tab-button active" type="button">學習頁面</button>
+        <button id="showAdmin" class="tab-button" type="button">管理頁面</button>
+      </nav>
+    </header>
+
+    <section id="studySection" class="panel active">
+      <div class="study-grid">
+        <div class="flashcard-wrapper">
+          <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="單字卡片，點擊翻面">
+            <div class="face face-front">
+              <div class="card-title">English Word</div>
+              <div class="card-word" id="wordText">Loading...</div>
+              <div class="card-note">點擊卡片翻到背面</div>
+            </div>
+            <div class="face face-back">
+              <div class="back-header">單字資訊</div>
+              <div class="info-block">
+                <span>中文翻譯</span>
+                <p id="translationText">-</p>
+              </div>
+              <div class="info-block">
+                <span>詞性</span>
+                <p id="partText">-</p>
+              </div>
+              <div class="info-block">
+                <span>例句</span>
+                <p id="sentenceText">-</p>
+              </div>
+              <div class="info-block">
+                <span>字根分析</span>
+                <p id="rootText">-</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="study-panel">
+          <div class="panel-card">
+            <h2>單字進度</h2>
+            <p id="wordCountText">0 / 0</p>
+            <div class="nav-group">
+              <button id="prevButton" type="button">上個單字</button>
+              <button id="nextButton" type="button">下一個單字</button>
+            </div>
+            <div class="note-box">
+              <strong>提示：</strong>卡片正面顯示英文，背面包含中文、詞性、例句與字根分析。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="adminSection" class="panel">
+      <div class="admin-grid">
+        <div class="panel-card admin-form-card">
+          <h2>新增單字</h2>
+          <form id="wordForm">
+            <label for="englishInput">英文單字</label>
+            <input id="englishInput" type="text" placeholder="例如：absorb" required />
+
+            <label for="translationInput">中文翻譯</label>
+            <input id="translationInput" type="text" placeholder="例如：吸收" required />
+
+            <label for="partInput">詞性</label>
+            <input id="partInput" type="text" placeholder="例如：動詞" required />
+
+            <label for="sentenceInput">例句</label>
+            <textarea id="sentenceInput" rows="3" placeholder="例如：Plants absorb sunlight to make food." required></textarea>
+
+            <label for="rootInput">字根分析</label>
+            <textarea id="rootInput" rows="2" placeholder="例如：ab- (離開) + sorb (吸取)" required></textarea>
+
+            <button id="addWordButton" type="submit">新增單字</button>
+            <p class="form-hint">新增後會儲存至本機瀏覽器，並立即更新學習頁面。</p>
+          </form>
+        </div>
+
+        <div class="panel-card admin-list-card">
+          <h2>目前單字清單</h2>
+          <ul id="wordList" class="word-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
